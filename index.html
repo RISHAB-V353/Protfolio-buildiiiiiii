@@ -63,7 +63,7 @@ Sign Language Bridge
 </div>
 
 <div class="panel">
-<h2>The 10 gestures (project-defined handshapes)</h2>
+<h2>The 9 gestures (project-defined handshapes)</h2>
 <p class="note">These are simple, project-defined static handshapes, <b>not</b> an official sign-language lexicon. Hold a sign steady for about half a second to add the word. Lower your hand before repeating the same word.</p>
 <div class="cards" id="guide"></div>
 </div>
@@ -113,7 +113,7 @@ Sign Language Bridge
 <div id="flags" aria-live="polite"></div>
 <div id="icons"></div>
 <h3>Matching hand signs</h3>
-<div class="cards" id="matchCards"><span class="note">Words from the 10-gesture list will show up here.</span></div>
+<div class="cards" id="matchCards"><span class="note">Words from the 9-gesture list will show up here.</span></div>
 </div>
 </section>
 
@@ -184,7 +184,6 @@ const WORDS=[
  {k:'hello',e:'👋',p:'11111',d:'Open palm, all fingers spread',hi:'नमस्ते',kn:'ನಮಸ್ಕಾರ',en:'Hello'},
  {k:'yes',e:'✊',p:'00000',d:'Closed fist',hi:'हाँ',kn:'ಹೌದು',en:'Yes'},
  {k:'no',e:'✌️',p:'01100',d:'Index and middle finger up',hi:'नहीं',kn:'ಇಲ್ಲ',en:'No'},
- {k:'thank you',e:'🙏',p:'01111',d:'Flat hand, four fingers up, thumb tucked',hi:'धन्यवाद',kn:'ಧನ್ಯವಾದ',en:'Thank you'},
  {k:'help',e:'👍',p:'10000',d:'Thumb up, other fingers closed',hi:'मदद',kn:'ಸಹಾಯ',en:'Help'},
  {k:'water',e:'💧',p:'01110',d:'Three fingers up (index, middle, ring)',hi:'पानी',kn:'ನೀರು',en:'Water'},
  {k:'please',e:'☝️',p:'01000',d:'Index finger only',hi:'कृपया',kn:'ದಯವಿಟ್ಟು',en:'Please'},
@@ -222,7 +221,7 @@ function features(L,hand){
 
 /* ---------- k-NN (trainable AI model) ---------- */
 let samples=[];
-try{samples=JSON.parse(localStorage.getItem('slb_samples')||'[]')}catch(e){}
+try{samples=JSON.parse(localStorage.getItem('slb_samples')||'[]').filter(s=>s&&BY[s.l])}catch(e){}
 const save=()=>{try{localStorage.setItem('slb_samples',JSON.stringify(samples))}catch(e){}};
 function counts(){
  const c={};samples.forEach(s=>c[s.l]=(c[s.l]||0)+1);
@@ -334,7 +333,7 @@ rb.addEventListener('mousedown',startRec);rb.addEventListener('touchstart',start
 ['mouseup','mouseleave','touchend','touchcancel'].forEach(ev=>rb.addEventListener(ev,stopRec));
 $('clearData').onclick=()=>{if(confirm('Delete all saved samples?')){samples=[];save();counts()}};
 $('exportData').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(samples)],{type:'application/json'}));a.download='sign-samples.json';a.click()};
-$('importData').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(Array.isArray(j)){samples=samples.concat(j);save();counts()}}catch(x){alert('Invalid file')}};
+$('importData').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(Array.isArray(j)){samples=samples.concat(j.filter(s=>s&&BY[s.l]));save();counts()}}catch(x){alert('Invalid file')}};
 
 /* ---------- speech -> text with visual cues ---------- */
 const has=(t,ws)=>ws.some(w=>/^[a-z ]+$/i.test(w)?new RegExp('\\b'+w+'\\b','i').test(t):t.includes(w));
@@ -348,7 +347,7 @@ function analyse(t){
  if(/[?？]\s*$/.test(t)||has(t,QUESTION))add('❓ Question','#1d4ed8');
  $('icons').textContent=ICONS.filter(([,ws])=>has(t,ws)).map(i=>i[0]).join(' ');
  const hits=WORDS.filter(w=>has(t,[w.k,w.hi,w.kn]));
- $('matchCards').innerHTML=hits.length?hits.map(w=>`<div class="gc hit"><b>${w.e} ${w.en}</b><small>${w.d}</small></div>`).join(''):'<span class="note">No words from the 10-gesture list in this message.</span>';
+ $('matchCards').innerHTML=hits.length?hits.map(w=>`<div class="gc hit"><b>${w.e} ${w.en}</b><small>${w.d}</small></div>`).join(''):'<span class="note">No words from the 9-gesture list in this message.</span>';
 }
 function showText(t){$('cap').textContent=t;analyse(t)}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;

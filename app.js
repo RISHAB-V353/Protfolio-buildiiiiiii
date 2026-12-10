@@ -21,7 +21,6 @@ const WORDS = [
   { k: 'hello',     e: '👋', p: '11111', d: 'Open palm, all fingers spread',             en: 'Hello',     hi: 'नमस्ते',     kn: 'ನಮಸ್ಕಾರ' },
   { k: 'yes',       e: '✊', p: '00000', d: 'Closed fist',                                en: 'Yes',       hi: 'हाँ',        kn: 'ಹೌದು' },
   { k: 'no',        e: '✌️', p: '01100', d: 'Index and middle finger up',                 en: 'No',        hi: 'नहीं',       kn: 'ಇಲ್ಲ' },
-  { k: 'thank you', e: '🙏', p: '01111', d: 'Flat hand, four fingers up, thumb tucked',   en: 'Thank you', hi: 'धन्यवाद',    kn: 'ಧನ್ಯವಾದ' },
   { k: 'help',      e: '👍', p: '10000', d: 'Thumb up, other fingers closed',             en: 'Help',      hi: 'मदद',        kn: 'ಸಹಾಯ' },
   { k: 'water',     e: '💧', p: '01110', d: 'Three fingers up (index, middle, ring)',     en: 'Water',     hi: 'पानी',       kn: 'ನೀರು' },
   { k: 'please',    e: '☝️', p: '01000', d: 'Index finger only',                          en: 'Please',    hi: 'कृपया',      kn: 'ದಯವಿಟ್ಟು' },
@@ -121,7 +120,7 @@ function features(L, hand) {
    ============================================================== */
 let samples = [];
 try {
-  samples = JSON.parse(localStorage.getItem('slb_samples') || '[]');
+  samples = JSON.parse(localStorage.getItem('slb_samples') || '[]').filter((s) => s && BY[s.l]);
 } catch (e) { /* ignore: storage may be blocked */ }
 
 const saveSamples = () => {
@@ -456,7 +455,7 @@ $('importData').onchange = async (e) => {
   try {
     const json = JSON.parse(await e.target.files[0].text());
     if (Array.isArray(json)) {
-      samples = samples.concat(json);
+      samples = samples.concat(json.filter((s) => s && BY[s.l]));
       saveSamples();
       updateCounts();
     }
@@ -523,11 +522,11 @@ function analyse(text) {
     .map(([icon]) => icon)
     .join(' ');
 
-  // Show the hand sign for any of the 10 known words found in the text
+  // Show the hand sign for any of the 9 known words found in the text
   const hits = WORDS.filter((w) => hasAny(text, [w.k, w.hi, w.kn]));
   $('matchCards').innerHTML = hits.length
     ? hits.map((w) => `<div class="gc hit"><b>${w.e} ${w.en}</b><small>${w.d}</small></div>`).join('')
-    : '<span class="note">No words from the 10-gesture list in this message.</span>';
+    : '<span class="note">No words from the 9-gesture list in this message.</span>';
 }
 
 function showText(text) {
