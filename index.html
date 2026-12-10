@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('slb_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}</script>
 </head>
 <body>
 <header>
@@ -18,11 +19,17 @@
 <svg class="icon icon-brand" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
 Sign Language Bridge
 </h1>
-<p class="sub">AI prototype for two-way communication between Deaf / hard-of-hearing people and service staff · Problem statement S3 · PB Projects 2026</p>
 </div>
+<div class="header-actions">
+<button type="button" id="themeBtn" class="theme-btn" aria-label="Toggle dark mode" title="Toggle theme">
+<svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+<svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+<span id="themeLabel">Dark mode</span>
+</button>
 <div class="team-field">
 <span class="team-label"><span class="team-dot" aria-hidden="true"></span>Team</span>
 <span id="team">SilentSync</span>
+</div>
 </div>
 </div>
 <div class="tabs" role="tablist">
@@ -32,6 +39,19 @@ Sign Language Bridge
 </div>
 </div>
 </header>
+<script>
+(()=>{
+ const btn=document.getElementById('themeBtn'),lbl=document.getElementById('themeLabel');
+ const apply=t=>{
+  document.documentElement.dataset.theme=t;
+  try{localStorage.setItem('slb_theme',t)}catch(e){}
+  if(lbl)lbl.textContent=t==='dark'?'Light mode':'Dark mode';
+  if(btn)btn.setAttribute('aria-pressed',String(t==='dark'));
+ };
+ apply(document.documentElement.dataset.theme||'light');
+ if(btn)btn.addEventListener('click',()=>apply(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+})();
+</script>
 <main>
 
 <!-- TAB 1 -->
@@ -165,9 +185,9 @@ Sign Language Bridge
 <ol class="team-members">
 <li>Rishab Vernekar</li>
 <li>Rikhil Battula</li>
-<li>Rohini SR</li>
-<li>Roja S</li>
 <li>Ritik Mandiwal</li>
+<li>Rohini S R</li>
+<li>Roja S</li>
 </ol>
 </div>
 </div>

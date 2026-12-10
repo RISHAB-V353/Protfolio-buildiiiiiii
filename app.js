@@ -600,5 +600,18 @@ $('micClear').onclick = () => { finalText = ''; showText(''); };
 $('typedBtn').onclick = () => showText($('typed').value.trim());
 $('typed').onkeydown = (e) => { if (e.key === 'Enter') showText($('typed').value.trim()); };
 
+// Theme toggle (light / dark glassmorphism)
+if ($('themeBtn')) {
+  const setTheme = (t) => {
+    document.documentElement.dataset.theme = t;
+    try { localStorage.setItem('slb_theme', t); } catch (e) { /* ignore */ }
+    if ($('themeLabel')) $('themeLabel').textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
+    $('themeBtn').setAttribute('aria-pressed', String(t === 'dark'));
+  };
+  setTheme(document.documentElement.dataset.theme || 'light');
+  $('themeBtn').onclick = () =>
+    setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+}
+
 // Some browsers load voice lists lazily; ask once so they are ready
 if ('speechSynthesis' in window) speechSynthesis.getVoices();
